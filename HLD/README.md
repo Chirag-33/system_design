@@ -1,0 +1,65 @@
+# 🌐 High-Level Design (HLD) Master Roadmap
+
+Welcome to the HLD section of your system design journey! While LLD was about writing clean, thread-safe, and object-oriented code, HLD is about stitching independent systems together to scale, tolerate failures, and perform under heavy load.
+
+---
+
+## 📑 HLD Core Pillars & Syllabus
+
+We will cover HLD by dividing it into key architectural pillars. Here is the recommended sequence:
+
+### 1. [x] Scale & Load Balancing (`HLD/Scalability/`)
+* **Vertical vs. Horizontal Scaling**
+* **Load Balancers:** Algorithms (Round Robin, Least Connections, IP Hash), Layer 4 vs. Layer 7.
+* **Reverse Proxies vs. API Gateways:** Rate limiting, authentication, SSL termination.
+* **Resource:** [Scalability & Load Balancing Master Guide](file:///d:/system_design/HLD/Scalability/01_Scalability_and_Load_Balancing.md)
+
+### 2. [x] Networking & Communication Protocols (`HLD/Networking/`)
+* **HTTP/1.1 vs HTTP/2 vs HTTP/3**
+* **WebSockets vs. SSE (Server-Sent Events) vs. Long Polling**
+* **gRPC vs. REST vs. GraphQL**
+* **Resource:** [Networking & Communication Protocols Master Guide](file:///d:/system_design/HLD/Networking/01_HTTP_APIs_DNS_LoadBalancing.md)
+
+### 3. [x] Databases & Storage Engines (`HLD/Databases/`)
+* **SQL vs. NoSQL**: Concepts & classification.
+* **Database Indexing**: B+ Trees vs. LSM Trees.
+* **Replication & Consensus**: Master-Slave, Quorum, lag anomalies.
+* **Partitioning & Sharding**: Sharding keys, Consistent Hashing.
+* **ACID vs. BASE**: Concurrency anomalies & transactions.
+* **Resource:** [Databases & Storage Engines Master Guide](file:///d:/system_design/HLD/Databases/01_Databases_and_Storage_Engines.md)
+
+### 4. [x] Caching Strategies (`HLD/Caching/`)
+* **Eviction Policies**: LRU, LFU, FIFO, TTL.
+* **Write Policies**: Write-Through, Write-Around, Write-Back.
+* **Failure Mitigations**: Cache Penetration, Avalanche, Stampede.
+* **Resource:** [Caching Strategies Master Guide](file:///d:/system_design/HLD/Caching/01_Caching_Strategies.md)
+
+### 5. [ ] Asynchronous Messaging & Event-Driven Architecture (`HLD/Async_Messaging/`)
+* **Message Queues vs. Event Streams:** RabbitMQ vs. Apache Kafka.
+* **Pub-Sub Pattern**
+* **Backpressure, Delivery Guarantees:** At-least-once, At-most-once, Exactly-once.
+
+### 6. [ ] Distributed System Fundamentals (`HLD/Distributed_Systems/`)
+* **Consistent Hashing** (The math behind horizontal scaling).
+* **Distributed Transactions:** 2-Phase Commit (2PC), Saga Pattern.
+* **Rate Limiters:** Token Bucket, Leaky Bucket, Sliding Window.
+  * **Resource:** [Rate Limiting Algorithms Master Guide](file:///d:/system_design/HLD/Scalability/03_Rate_Limiting_Algorithms.md)
+* **Distributed Unique ID Generators:** Snowflake ID, UUID.
+
+### 7. [ ] Capacity Planning & Math (`HLD/Capacity_Planning/`)
+* **Back-of-the-envelope estimation:** QPS, Bandwidth, Storage, Memory math.
+
+### 8. [ ] Case Studies (`HLD/Case_Studies/`)
+Applying all concepts to design:
+* **Design a URL Shortener (TinyURL)**
+* **Design a Chat System (WhatsApp)**
+* **Design a Video Streaming Platform (Netflix)**
+* **Design an E-Commerce / Flash Sale System (Flipkart/Amazon)**
+* **Design a Ride-Hailing App (Uber/Ola)**
+
+---
+
+## 🚀 How We Will Learn
+1. **Interactive Concept Discussion:** We will pick one topic (e.g., Load Balancers or Consistent Hashing), break down the core algorithms/math, and document it beautifully.
+2. **Deep Dives & Visualizations:** We will use diagrams to explain how requests flow through these systems.
+3. **Q&A & Practice:** I will grill you on edge cases (e.g., *"What happens if a DB shard dies during consistent hashing?"*).
