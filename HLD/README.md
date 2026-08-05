@@ -26,6 +26,7 @@ We will cover HLD by dividing it into key architectural pillars. Here is the rec
 * **Replication & Consensus**: Master-Slave, Quorum, lag anomalies.
 * **Partitioning & Sharding**: Sharding keys, Consistent Hashing.
 * **ACID vs. BASE**: Concurrency anomalies & transactions.
+* **Object Storage vs. Block/File Storage**: AWS S3 vs. EBS.
 * **Resource:** [Databases & Storage Engines Master Guide](file:///d:/system_design/HLD/Databases/01_Databases_and_Storage_Engines.md)
 
 ### 4. [x] Caching Strategies (`HLD/Caching/`)
@@ -38,18 +39,28 @@ We will cover HLD by dividing it into key architectural pillars. Here is the rec
 * **Message Queues vs. Event Streams:** RabbitMQ vs. Apache Kafka.
 * **Pub-Sub Pattern**
 * **Backpressure, Delivery Guarantees:** At-least-once, At-most-once, Exactly-once.
+* **CQRS & Event Sourcing:** Command Query Responsibility Segregation, read/write segregation, event store replaying.
 
 ### 6. [ ] Distributed System Fundamentals (`HLD/Distributed_Systems/`)
+* **CAP Theorem & Consistency Models**
+  * **Resource:** [CAP Theorem & Consistency Models Master Guide](file:///d:/system_design/HLD/Distributed_Systems/01_CAP_Theorem_Consistency.md)
 * **Consistent Hashing** (The math behind horizontal scaling).
 * **Distributed Transactions:** 2-Phase Commit (2PC), Saga Pattern.
 * **Rate Limiters:** Token Bucket, Leaky Bucket, Sliding Window.
   * **Resource:** [Rate Limiting Algorithms Master Guide](file:///d:/system_design/HLD/Scalability/03_Rate_Limiting_Algorithms.md)
 * **Distributed Unique ID Generators:** Snowflake ID, UUID.
+  * **Resource:** [Distributed Unique ID Generators Master Guide](file:///d:/system_design/HLD/Distributed_Systems/04_Distributed_Unique_ID_Generators.md)
+* **Distributed Search & Indexing**: Inverted indexes, document storage, Elasticsearch basics.
+* **Bloom Filters**: Probabilistic data structure, false positive calculations, and database/cache optimizations.
 
 ### 7. [ ] Capacity Planning & Math (`HLD/Capacity_Planning/`)
 * **Back-of-the-envelope estimation:** QPS, Bandwidth, Storage, Memory math.
+  * **Resource:** [Capacity Planning Master Guide](file:///d:/system_design/HLD/Capacity_Planning/01_Back_of_Envelope_Math.md)
 
-### 8. [ ] Case Studies (`HLD/Case_Studies/`)
+### 8. [ ] Security (`HLD/Security/`)
+* **Authentication & Authorization**: Session vs. JWT token architecture, OAuth 2.0 delegation flow.
+
+### 9. [ ] Case Studies (`HLD/Case_Studies/`)
 Applying all concepts to design:
 * **Design a URL Shortener (TinyURL)**
 * **Design a Chat System (WhatsApp)**

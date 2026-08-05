@@ -25,20 +25,25 @@ system_design/
 │   │   ├── 02_Indexing_Internals.md
 │   │   ├── 03_Replication.md
 │   │   ├── 04_Sharding_Partitioning.md
-│   │   └── 05_ACID_vs_BASE.md
+│   │   ├── 05_ACID_vs_BASE.md
+│   │   └── 06_Object_Storage_vs_Block_Storage.md
 │   ├── Caching/
 │   │   └── 01_Caching_Deep_Dive.md
 │   ├── Distributed_Systems/
 │   │   ├── 01_CAP_Theorem_Consistency.md
 │   │   ├── 02_Consistent_Hashing.md
-│   │   └── 03_Distributed_Locks_Leader_Election.md
+│   │   ├── 03_Distributed_Locks_Leader_Election.md
+│   │   ├── 04_Distributed_Unique_ID_Generators.md
+│   │   ├── 05_Distributed_Search_Indexing.md
+│   │   └── 06_Bloom_Filters.md
 │   ├── Scalability/
 │   │   ├── 01_Horizontal_vs_Vertical_Scaling.md
 │   │   ├── 02_Stateless_vs_Stateful.md
 │   │   └── 03_Rate_Limiting_Algorithms.md
 │   ├── Async_Messaging/
 │   │   ├── 01_Queues_PubSub_Streams.md
-│   │   └── 02_Delivery_Guarantees_DLQ.md
+│   │   ├── 02_Delivery_Guarantees_DLQ.md
+│   │   └── 03_CQRS_Event_Sourcing.md
 │   ├── Security/
 │   │   └── 01_Auth_OAuth_JWT.md
 │   ├── Capacity_Planning/
@@ -70,9 +75,15 @@ system_design/
 | **Phase 2** | Replication | ✅ Done |
 | **Phase 2** | Sharding & Partitioning | ✅ Done |
 | **Phase 2** | Caching Deep Dive | ✅ Done |
-| **Phase 3** | CAP Theorem & Consistency | 🔜 Next |
+| **Phase 3** | CAP Theorem & Consistency | ✅ Done |
 | **Phase 3** | Consistent Hashing | 🔜 |
 | **Phase 3** | Rate Limiting Algorithms | ✅ Done |
+| **Phase 3** | Distributed Unique ID Generators | ✅ Done |
 | **Phase 3** | Async Messaging & DLQ | 🔜 |
-| **Phase 4** | Capacity Planning & Estimation | 🔜 |
+| **Phase 3** | CQRS & Event Sourcing | 🔜 |
+| **Phase 3** | Distributed Search & Indexing | 🔜 |
+| **Phase 3** | Bloom Filters | 🔜 |
+| **Phase 3** | Object Storage vs. Block/File Storage | 🔜 |
+| **Phase 3** | Authentication & Authorization Basics | 🔜 |
+| **Phase 4** | Capacity Planning & Estimation (Back-of-envelope) | 🔜 |
 | **Phase 4** | HLD Case Studies (7 systems) | 🔜 |
