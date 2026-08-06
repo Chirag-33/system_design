@@ -76,7 +76,7 @@ system_design/
 | **Phase 2** | Sharding & Partitioning | ✅ Done |
 | **Phase 2** | Caching Deep Dive | ✅ Done |
 | **Phase 3** | CAP Theorem & Consistency | ✅ Done |
-| **Phase 3** | Consistent Hashing | 🔜 |
+| **Phase 3** | Consistent Hashing | ✅ Done |
 | **Phase 3** | Rate Limiting Algorithms | ✅ Done |
 | **Phase 3** | Distributed Unique ID Generators | ✅ Done |
 | **Phase 3** | Async Messaging & DLQ | 🔜 |
