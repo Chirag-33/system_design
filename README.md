@@ -43,7 +43,7 @@ system_design/
 │   ├── Async_Messaging/
 │   │   ├── 01_Queues_PubSub_Streams.md   ✅ Done
 │   │   ├── 02_Delivery_Guarantees_DLQ.md  ✅ Done
-│   │   └── 03_CQRS_Event_Sourcing.md     🔜 Next
+│   │   └── 03_CQRS_Event_Sourcing.md     ✅ Done
 │   ├── Security/
 │   │   └── 01_Auth_OAuth_JWT.md
 │   ├── Capacity_Planning/
@@ -80,7 +80,7 @@ system_design/
 | **Phase 3** | Rate Limiting Algorithms | ✅ Done |
 | **Phase 3** | Distributed Unique ID Generators | ✅ Done |
 | **Phase 3** | Async Messaging & DLQ | ✅ Done |
-| **Phase 3** | CQRS & Event Sourcing | 🔜 |
+| **Phase 3** | CQRS & Event Sourcing | ✅ Done |
 | **Phase 3** | Distributed Search & Indexing | 🔜 |
 | **Phase 3** | Bloom Filters | 🔜 |
 | **Phase 3** | Object Storage vs. Block/File Storage | 🔜 |
