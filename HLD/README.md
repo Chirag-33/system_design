@@ -36,10 +36,13 @@ We will cover HLD by dividing it into key architectural pillars. Here is the rec
 * **Resource:** [Caching Strategies Master Guide](file:///d:/system_design/HLD/Caching/01_Caching_Strategies.md)
 
 ### 5. [ ] Asynchronous Messaging & Event-Driven Architecture (`HLD/Async_Messaging/`)
-* **Message Queues vs. Event Streams:** RabbitMQ vs. Apache Kafka.
-* **Pub-Sub Pattern**
-* **Backpressure, Delivery Guarantees:** At-least-once, At-most-once, Exactly-once.
-* **CQRS & Event Sourcing:** Command Query Responsibility Segregation, read/write segregation, event store replaying.
+* [x] **Message Queues vs. Event Streams:** RabbitMQ vs. Apache Kafka.
+* [x] **Pub-Sub Pattern**
+* [x] **Backpressure, Delivery Guarantees:** At-least-once, At-most-once, Exactly-once.
+* [ ] **CQRS & Event Sourcing:** Command Query Responsibility Segregation, read/write segregation, event store replaying.
+* **Resources:**
+  * [Message Queues, Pub/Sub & Log-Based Event Streams Master Guide](file:///d:/system_design/HLD/Async_Messaging/01_Queues_PubSub_Streams.md)
+  * [Delivery Guarantees & Dead Letter Queue (DLQ) Master Guide](file:///d:/system_design/HLD/Async_Messaging/02_Delivery_Guarantees_DLQ.md)
 
 ### 6. [ ] Distributed System Fundamentals (`HLD/Distributed_Systems/`)
 * **CAP Theorem & Consistency Models**

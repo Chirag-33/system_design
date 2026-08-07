@@ -12,10 +12,10 @@ system_design/
 │
 ├── LLD/                          ← Low-Level Design
 │   ├── 01_SOLID_Principles.md   ✅ Done
-│   ├── 02_Design_Patterns.md    🔜 Next
-│   ├── 03_UML_Basics.md
-│   ├── 04_Concurrency_LLD.md
-│   └── 05_LLD_Practice_Problems.md
+│   ├── 02_Design_Patterns.md    ✅ Done
+│   ├── 03_UML_Basics.md         ✅ Done
+│   ├── 04_Concurrency_LLD.md    ✅ Done
+│   └── 05_LLD_Practice_Problems.md ✅ Done
 │
 ├── HLD/
 │   ├── Networking/
@@ -41,9 +41,9 @@ system_design/
 │   │   ├── 02_Stateless_vs_Stateful.md
 │   │   └── 03_Rate_Limiting_Algorithms.md
 │   ├── Async_Messaging/
-│   │   ├── 01_Queues_PubSub_Streams.md
-│   │   ├── 02_Delivery_Guarantees_DLQ.md
-│   │   └── 03_CQRS_Event_Sourcing.md
+│   │   ├── 01_Queues_PubSub_Streams.md   ✅ Done
+│   │   ├── 02_Delivery_Guarantees_DLQ.md  ✅ Done
+│   │   └── 03_CQRS_Event_Sourcing.md     🔜 Next
 │   ├── Security/
 │   │   └── 01_Auth_OAuth_JWT.md
 │   ├── Capacity_Planning/
