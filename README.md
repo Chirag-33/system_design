@@ -79,6 +79,7 @@ system_design/
 | **Phase 3** | Consistent Hashing | ✅ Done |
 | **Phase 3** | Rate Limiting Algorithms | ✅ Done |
 | **Phase 3** | Distributed Unique ID Generators | ✅ Done |
+| **Phase 3** | Distributed Locks & Leader Election | ✅ Done |
 | **Phase 3** | Async Messaging & DLQ | ✅ Done |
 | **Phase 3** | CQRS & Event Sourcing | ✅ Done |
 | **Phase 3** | Distributed Search & Indexing | 🔜 |

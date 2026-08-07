@@ -54,6 +54,8 @@ We will cover HLD by dividing it into key architectural pillars. Here is the rec
   * **Resource:** [Rate Limiting Algorithms Master Guide](file:///d:/system_design/HLD/Scalability/03_Rate_Limiting_Algorithms.md)
 * **Distributed Unique ID Generators:** Snowflake ID, UUID.
   * **Resource:** [Distributed Unique ID Generators Master Guide](file:///d:/system_design/HLD/Distributed_Systems/04_Distributed_Unique_ID_Generators.md)
+* **Distributed Locks & Leader Election:** Mutual exclusion, Redlock algorithm, ZooKeeper ephemeral sequential nodes, and consensus-based election.
+  * **Resource:** [Distributed Locks & Leader Election Master Guide](file:///d:/system_design/HLD/Distributed_Systems/03_Distributed_Locks_Leader_Election.md)
 * **Distributed Search & Indexing**: Inverted indexes, document storage, Elasticsearch basics.
 * **Bloom Filters**: Probabilistic data structure, false positive calculations, and database/cache optimizations.
 
