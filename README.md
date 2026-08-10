@@ -34,8 +34,9 @@ system_design/
 │   │   ├── 02_Consistent_Hashing.md
 │   │   ├── 03_Distributed_Locks_Leader_Election.md
 │   │   ├── 04_Distributed_Unique_ID_Generators.md
-│   │   ├── 05_Distributed_Search_Indexing.md
-│   │   └── 06_Bloom_Filters.md
+│   │   ├── 05_Distributed_Transactions.md
+│   │   ├── 06_Distributed_Search_Indexing.md
+│   │   └── 07_Bloom_Filters.md
 │   ├── Scalability/
 │   │   ├── 01_Horizontal_vs_Vertical_Scaling.md
 │   │   ├── 02_Stateless_vs_Stateful.md
@@ -82,6 +83,7 @@ system_design/
 | **Phase 3** | Distributed Locks & Leader Election | ✅ Done |
 | **Phase 3** | Async Messaging & DLQ | ✅ Done |
 | **Phase 3** | CQRS & Event Sourcing | ✅ Done |
+| **Phase 3** | Distributed Transactions | ✅ Done |
 | **Phase 3** | Distributed Search & Indexing | 🔜 |
 | **Phase 3** | Bloom Filters | 🔜 |
 | **Phase 3** | Object Storage vs. Block/File Storage | 🔜 |

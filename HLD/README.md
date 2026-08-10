@@ -50,6 +50,7 @@ We will cover HLD by dividing it into key architectural pillars. Here is the rec
   * **Resource:** [CAP Theorem & Consistency Models Master Guide](file:///d:/system_design/HLD/Distributed_Systems/01_CAP_Theorem_Consistency.md)
 * **Consistent Hashing** (The math behind horizontal scaling).
 * **Distributed Transactions:** 2-Phase Commit (2PC), Saga Pattern.
+  * **Resource:** [Distributed Transactions Master Guide](file:///d:/system_design/HLD/Distributed_Systems/05_Distributed_Transactions.md)
 * **Rate Limiters:** Token Bucket, Leaky Bucket, Sliding Window.
   * **Resource:** [Rate Limiting Algorithms Master Guide](file:///d:/system_design/HLD/Scalability/03_Rate_Limiting_Algorithms.md)
 * **Distributed Unique ID Generators:** Snowflake ID, UUID.
