@@ -58,6 +58,7 @@ We will cover HLD by dividing it into key architectural pillars. Here is the rec
 * **Distributed Locks & Leader Election:** Mutual exclusion, Redlock algorithm, ZooKeeper ephemeral sequential nodes, and consensus-based election.
   * **Resource:** [Distributed Locks & Leader Election Master Guide](file:///d:/system_design/HLD/Distributed_Systems/03_Distributed_Locks_Leader_Election.md)
 * **Distributed Search & Indexing**: Inverted indexes, document storage, Elasticsearch basics.
+  * **Resource:** [Distributed Search & Indexing Master Guide](file:///d:/system_design/HLD/Distributed_Systems/06_Distributed_Search_Indexing.md)
 * **Bloom Filters**: Probabilistic data structure, false positive calculations, and database/cache optimizations.
 
 ### 7. [ ] Capacity Planning & Math (`HLD/Capacity_Planning/`)

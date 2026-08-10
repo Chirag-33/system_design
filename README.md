@@ -84,7 +84,7 @@ system_design/
 | **Phase 3** | Async Messaging & DLQ | ✅ Done |
 | **Phase 3** | CQRS & Event Sourcing | ✅ Done |
 | **Phase 3** | Distributed Transactions | ✅ Done |
-| **Phase 3** | Distributed Search & Indexing | 🔜 |
+| **Phase 3** | Distributed Search & Indexing | ✅ Done |
 | **Phase 3** | Bloom Filters | 🔜 |
 | **Phase 3** | Object Storage vs. Block/File Storage | 🔜 |
 | **Phase 3** | Authentication & Authorization Basics | 🔜 |
