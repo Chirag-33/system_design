@@ -85,8 +85,8 @@ system_design/
 | **Phase 3** | CQRS & Event Sourcing | ✅ Done |
 | **Phase 3** | Distributed Transactions | ✅ Done |
 | **Phase 3** | Distributed Search & Indexing | ✅ Done |
-| **Phase 3** | Bloom Filters | 🔜 |
-| **Phase 3** | Object Storage vs. Block/File Storage | 🔜 |
+| **Phase 3** | Bloom Filters | ✅ Done |
+| **Phase 3** | Object Storage vs. Block/File Storage | ✅ Done |
 | **Phase 3** | Authentication & Authorization Basics | 🔜 |
 | **Phase 4** | Capacity Planning & Estimation (Back-of-envelope) | 🔜 |
 | **Phase 4** | HLD Case Studies (7 systems) | 🔜 |

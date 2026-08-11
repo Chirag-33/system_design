@@ -27,7 +27,9 @@ We will cover HLD by dividing it into key architectural pillars. Here is the rec
 * **Partitioning & Sharding**: Sharding keys, Consistent Hashing.
 * **ACID vs. BASE**: Concurrency anomalies & transactions.
 * **Object Storage vs. Block/File Storage**: AWS S3 vs. EBS.
-* **Resource:** [Databases & Storage Engines Master Guide](file:///d:/system_design/HLD/Databases/01_Databases_and_Storage_Engines.md)
+* **Resources:**
+  * [Databases & Storage Engines Master Guide](file:///d:/system_design/HLD/Databases/01_Databases_and_Storage_Engines.md)
+  * [Object Storage vs. Block/File Storage Deep Dive](file:///d:/system_design/HLD/Databases/06_Object_Storage_vs_Block_Storage.md)
 
 ### 4. [x] Caching Strategies (`HLD/Caching/`)
 * **Eviction Policies**: LRU, LFU, FIFO, TTL.
@@ -45,7 +47,7 @@ We will cover HLD by dividing it into key architectural pillars. Here is the rec
   * [Delivery Guarantees & Dead Letter Queue (DLQ) Master Guide](file:///d:/system_design/HLD/Async_Messaging/02_Delivery_Guarantees_DLQ.md)
   * [CQRS & Event Sourcing Master Guide](file:///d:/system_design/HLD/Async_Messaging/03_CQRS_Event_Sourcing.md)
 
-### 6. [ ] Distributed System Fundamentals (`HLD/Distributed_Systems/`)
+### 6. [x] Distributed System Fundamentals (`HLD/Distributed_Systems/`)
 * **CAP Theorem & Consistency Models**
   * **Resource:** [CAP Theorem & Consistency Models Master Guide](file:///d:/system_design/HLD/Distributed_Systems/01_CAP_Theorem_Consistency.md)
 * **Consistent Hashing** (The math behind horizontal scaling).
@@ -60,6 +62,7 @@ We will cover HLD by dividing it into key architectural pillars. Here is the rec
 * **Distributed Search & Indexing**: Inverted indexes, document storage, Elasticsearch basics.
   * **Resource:** [Distributed Search & Indexing Master Guide](file:///d:/system_design/HLD/Distributed_Systems/06_Distributed_Search_Indexing.md)
 * **Bloom Filters**: Probabilistic data structure, false positive calculations, and database/cache optimizations.
+  * **Resource:** [Bloom Filters Master Guide](file:///d:/system_design/HLD/Distributed_Systems/07_Bloom_Filters.md)
 
 ### 7. [ ] Capacity Planning & Math (`HLD/Capacity_Planning/`)
 * **Back-of-the-envelope estimation:** QPS, Bandwidth, Storage, Memory math.
