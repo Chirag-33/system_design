@@ -46,9 +46,9 @@ system_design/
 │   │   ├── 02_Delivery_Guarantees_DLQ.md  ✅ Done
 │   │   └── 03_CQRS_Event_Sourcing.md     ✅ Done
 │   ├── Security/
-│   │   └── 01_Auth_OAuth_JWT.md
+│   │   └── 01_Auth_OAuth_JWT.md         ✅ Done
 │   ├── Capacity_Planning/
-│   │   └── 01_Back_of_Envelope_Math.md
+│   │   └── 01_Back_of_Envelope_Math.md  ✅ Done
 │   └── Case_Studies/
 │       ├── 01_URL_Shortener.md
 │       ├── 02_Rate_Limiter.md
@@ -87,6 +87,6 @@ system_design/
 | **Phase 3** | Distributed Search & Indexing | ✅ Done |
 | **Phase 3** | Bloom Filters | ✅ Done |
 | **Phase 3** | Object Storage vs. Block/File Storage | ✅ Done |
-| **Phase 3** | Authentication & Authorization Basics | 🔜 |
-| **Phase 4** | Capacity Planning & Estimation (Back-of-envelope) | 🔜 |
+| **Phase 3** | Authentication & Authorization Basics | ✅ Done |
+| **Phase 4** | Capacity Planning & Estimation (Back-of-envelope) | ✅ Done |
 | **Phase 4** | HLD Case Studies (7 systems) | 🔜 |
