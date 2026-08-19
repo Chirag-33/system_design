@@ -57,6 +57,10 @@ system_design/
 │       ├── 05_Notification_System.md
 │       ├── 06_Ride_Sharing.md
 │       └── 07_Distributed_Job_Scheduler.md
+│
+└── SQL_NoSQL/                    ← Database Practice (SQL & NoSQL)
+    ├── README.md                 ← Syllabus & Progress Hub
+    └── SQL_01_Basics.md          ← SQL Basics (Querying, Filtering, CRUD)
 ```
 
 ---
@@ -90,3 +94,5 @@ system_design/
 | **Phase 3** | Authentication & Authorization Basics | ✅ Done |
 | **Phase 4** | Capacity Planning & Estimation (Back-of-envelope) | ✅ Done |
 | **Phase 4** | HLD Case Studies (7 systems) | 🔜 |
+| **Track 2** | [Database Practice (SQL & NoSQL)](file:///d:/system_design/SQL_NoSQL/README.md) | 🔄 In Progress |
+
