@@ -298,6 +298,182 @@ Relational databases require every column to have a strict data type. The most c
 
 ---
 
+inary types — for storing raw bytes (files, images, encrypted data):
+
+BINARY(n) / VARBINARY(n) — like CHAR/VARCHAR but for binary data
+BLOB (Binary Large Object) — for large binary data, similar to how TEXT is the "large" version of VARCHAR
+
+More temporal types:
+
+YEAR (MySQL has this as a standalone type)
+INTERVAL (in PostgreSQL/Oracle) — stores a duration, like "3 days" or "2 hours"
+
+Semi-structured / modern types:
+
+JSON — most modern databases (PostgreSQL, MySQL, SQL Server) support storing and querying JSON directly
+XML — supported in SQL Server, Oracle, PostgreSQL
+ARRAY — PostgreSQL lets a column hold an array of values
+ENUM — MySQL/PostgreSQL feature where a column can only hold one value from a predefined list (e.g. ENUM('small','medium','large'))
+SET — MySQL-specific, like ENUM but can hold multiple values at once
+
+Identifiers/special:
+
+UUID — for globally unique identifiers (PostgreSQL has a native type; others use CHAR(36))
+Spatial types (GEOMETRY, GEOGRAPHY, POINT) — for geographic/mapping data
+MONEY — SQL Server and PostgreSQL have a dedicated currency type
+
+Things interviewers ask around data types (not just "name them")
+"Why VARCHAR over CHAR?" / "When would you use CHAR instead?" — you already know this, but be ready to say it out loud confidently (fixed-length data like country codes, phone extensions, hash values → CHAR; everything else → VARCHAR).
+"DECIMAL vs FLOAT — which for money and why?" — this is a classic. Always DECIMAL for money, because of exact precision.
+"What happens if you insert a string longer than VARCHAR(n)?" — depends on engine/mode: some truncate, some throw an error (MySQL in strict mode errors out; in non-strict mode it truncates with a warning).
+NULL as a concept — not a data type itself, but interviewers love asking "is NULL a data type?" (No — NULL represents "unknown/absence of value" and can apply to any type.)
+Auto-increment / SERIAL — PostgreSQL's SERIAL, MySQL's AUTO_INCREMENT — not exactly a "type" but often grouped in this conversation since it's tied to INT/BIGINT primary keys.
+TEXT vs VARCHAR(MAX) — some engines (SQL Server) don't have TEXT as the modern recommended type anymore; they use VARCHAR(MAX)/NVARCHAR(MAX) instead. Worth knowing TEXT is being phased out in some databases.
+Storage size trade-offs — "why not just use BIGINT for everything?" → wastes storage/memory at scale, slower indexing. Shows you understand why the type range hierarchy (TINYINT→SMALLINT→INT→BIGINT) exists, not just that it exists.
+UUID vs auto-increment INT for primary keys — increasingly common interview question given how popular UUIDs are now (especially distributed systems) — trade-off is UUID avoids collision across systems but is larger and slower to index than INT.
+
+Database-level commands (PostgreSQL vs MySQL)
+Action	MySQL	PostgreSQL
+Create a database	CREATE DATABASE dbname;	CREATE DATABASE dbname; (same)
+List all databases	SHOW DATABASES;	\l (in psql CLI) or query pg_database
+Switch to a database	USE dbname;	\c dbname (in psql) — there's no USE in Postgres
+List tables in current DB	SHOW TABLES;	\dt (in psql) or query information_schema.tables
+
+ALTER vs UPDATE — the core distinction you're reaching for
+
+This is a DDL vs DML distinction, and it's a very common interview question:
+
+ALTER = DDL (Data Definition Language) — changes the structure of a table itself (not the data inside it):
+
+sql
+ALTER TABLE employees ADD COLUMN age INT;
+ALTER TABLE employees DROP COLUMN age;
+ALTER TABLE employees RENAME COLUMN age TO emp_age;
+ALTER TABLE employees ALTER COLUMN emp_age TYPE BIGINT;  -- PostgreSQL
+
+UPDATE = DML (Data Manipulation Language) — changes the data/values inside existing rows, not the structure:
+
+sql
+UPDATE employees SET age = 30 WHERE id = 5;
+
+So your instinct was close but slightly off — it's not "ALTER is table, UPDATE is column." It's:
+
+ALTER → changes the table's schema/blueprint (add/remove/rename columns, change column types, add constraints)
+UPDATE → changes the actual data values stored in rows
+DELETE vs TRUNCATE (another classic pair)
+
+Both remove data, but very differently:
+
+	DELETE	TRUNCATE
+Type	DML	DDL
+Removes	Specific rows (with WHERE) or all rows	ALL rows, no WHERE allowed
+Speed	Slower (logs each row deletion)	Much faster (deallocates data pages)
+Can rollback?	Yes (if in a transaction)	Depends on DB — in Postgres, yes (transactional); in MySQL, no (auto-commits)
+Resets auto-increment/identity?	No	Yes, typically resets it
+Triggers fire?	Yes	Usually no
+sql
+DELETE FROM employees WHERE department = 'HR';  -- targeted
+TRUNCATE TABLE employees;                          -- wipes everything, fast
+The full DDL/DML/DCL/TCL picture (worth knowing as a category)
+DDL (structure): CREATE, ALTER, DROP, TRUNCATE
+DML (data): SELECT, INSERT, UPDATE, DELETE
+DCL (permissions): GRANT, REVOKE
+TCL (transactions): COMMIT, ROLLBACK, SAVEPOINT
+
+Interviewers love asking "is TRUNCATE DDL or DML?" as a trick question — it's DDL, which is why it can't be easily rolled back in most engines and resets auto-increment counters, unlike DELETE.
+
+
+Then you get into real backend work (Django, in your case) and suddenly:
+
+Transactions (TCL) matter because you're doing things like "deduct money from account A, add money to account B" — and if the server crashes between those two steps, you cannot have half a transaction stuck in your database. That's literally where ACID comes from.
+Permissions (DCL) matter because now there isn't just "you" using the database — there's your app's service account, maybe a read-only analytics user, maybe a junior dev who shouldn't be able to DROP TABLE in production.
+
+Since you mentioned ACID — that maps really cleanly onto why TCL exists at all:
+
+Atomicity → the whole reason COMMIT/ROLLBACK exist. A transaction either fully happens or fully doesn't.
+Consistency → the database moves from one valid state to another (constraints, foreign keys aren't violated mid-transaction).
+Isolation → this is where things like SAVEPOINT and isolation levels (READ COMMITTED, SERIALIZABLE, etc.) come in — controlling what one transaction can "see" while another is in progress.
+Durability → once COMMIT happens, it's on disk, survives a crash.
+
+
+Basic CREATE TABLE syntax
+sql
+CREATE TABLE employees (
+    id SERIAL PRIMARY KEY,
+    first_name VARCHAR(50) NOT NULL,
+    last_name VARCHAR(50) NOT NULL,
+    email VARCHAR(100) UNIQUE,
+    age INT,
+    salary DECIMAL(10,2),
+    department_id INT,
+    hired_at TIMESTAMP DEFAULT NOW()
+);
+
+Let's break down every piece here, since each one tends to show up as a separate interview question.
+
+Constraints — the real substance of table design
+Constraint	What it does
+PRIMARY KEY	Uniquely identifies each row. Auto-implies NOT NULL + UNIQUE.
+NOT NULL	Column can't be empty
+UNIQUE	No two rows can share this value (but NULLs are allowed, and multiple NULLs are fine)
+DEFAULT value	If nothing's provided on insert, use this value
+CHECK (condition)	Custom validation rule, e.g. CHECK (age >= 18)
+FOREIGN KEY	Links to a primary key in another table (enforces referential integrity)
+Foreign keys — a common follow-up
+sql
+CREATE TABLE departments (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE employees (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(50),
+    department_id INT REFERENCES departments(id)
+);
+
+Or with more control:
+
+sql
+department_id INT,
+FOREIGN KEY (department_id) REFERENCES departments(id) ON DELETE CASCADE
+
+ON DELETE CASCADE / ON DELETE SET NULL / ON DELETE RESTRICT control what happens to child rows when the parent row is deleted — this is a very common interview question because it tests whether you understand referential integrity, not just syntax.
+
+SERIAL — PostgreSQL's auto-increment
+
+Since you mentioned Postgres specifically: SERIAL is Postgres's shorthand for auto-incrementing integers (MySQL uses AUTO_INCREMENT instead, which you can't use in Postgres). Under the hood, SERIAL creates an integer column plus a sequence object. Newer Postgres also supports the SQL-standard GENERATED ALWAYS AS IDENTITY, which is now often preferred over SERIAL:
+
+sql
+id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY
+Composite primary key (multiple columns together)
+sql
+CREATE TABLE enrollments (
+    student_id INT,
+    course_id INT,
+    enrolled_at DATE,
+    PRIMARY KEY (student_id, course_id)
+);
+CREATE TABLE variations worth knowing
+sql
+-- avoid error if table already exists
+CREATE TABLE IF NOT EXISTS employees (...);
+
+-- create a table from the result of a query (copies structure + data)
+CREATE TABLE senior_employees AS
+SELECT * FROM employees WHERE age > 50;
+
+-- create an empty table with same structure only (no data)
+CREATE TABLE employees_copy (LIKE employees INCLUDING ALL);
+Quick note on ALTER (since we discussed this earlier)
+
+Once the table exists, this is where ALTER comes back in:
+
+sql
+ALTER TABLE employees ADD COLUMN phone VARCHAR(15);
+ALTER TABLE employees ALTER COLUMN salary SET DEFAULT 0;
+ALTER TABLE employees ADD CONSTRAINT chk_age CHECK (age >= 18);
+
 ## 📝 Practice Exercises
 
 ### Schema Setup for Practice (Conceptual)
