@@ -94,4 +94,4 @@ NoSQL databases offer schemaless data models optimized for horizontal scaling, l
 | :--- | :--- | :--- | :--- |
 | **🟢 Basics** | [SQL_01_Basics.md](file:///d:/system_design/SQL_NoSQL/SQL_01_Basics.md) | *NoSQL_01_Basics.md (Upcoming)* | ✅ Done |
 | **🟡 Intermediate** | [SQL_02_Intermediate.md](file:///d:/system_design/SQL_NoSQL/SQL_02_Intermediate.md) | *NoSQL_02_Intermediate.md (Upcoming)* | ✅ Done |
-| **🔴 Advanced** | *SQL_03_Advanced.md* | *NoSQL_03_Advanced.md* | ⏳ Queued |
+| **🔴 Advanced** | [SQL_03_Advanced.md](file:///d:/system_design/SQL_NoSQL/SQL_03_Advanced.md) | *NoSQL_03_Advanced.md (Upcoming)* | ✅ Done |
