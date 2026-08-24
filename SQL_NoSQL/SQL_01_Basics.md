@@ -473,6 +473,9 @@ sql
 ALTER TABLE employees ADD COLUMN phone VARCHAR(15);
 ALTER TABLE employees ALTER COLUMN salary SET DEFAULT 0;
 ALTER TABLE employees ADD CONSTRAINT chk_age CHECK (age >= 18);
+'
+
+Yes — and this is one of the most important things to understand about LEFT JOIN. The key is that WHERE doesn't literally change the join type. The filtering done by WHERE removes the NULL rows that the LEFT JOIN created, making the final result look like an INNER JOIN.
 
 ## 📝 Practice Exercises
 
