@@ -58,9 +58,24 @@ system_design/
 │       ├── 06_Ride_Sharing.md
 │       └── 07_Distributed_Job_Scheduler.md
 │
-└── SQL_NoSQL/                    ← Database Practice (SQL & NoSQL)
-    ├── README.md                 ← Syllabus & Progress Hub
-    └── SQL_01_Basics.md          ← SQL Basics (Querying, Filtering, CRUD)
+├── SQL_NoSQL/                    ← Database Practice (SQL & NoSQL)
+│   ├── README.md                 ← Syllabus & Progress Hub
+│   └── SQL_01_Basics.md          ← SQL Basics
+│
+├── Django/                       ← Django Core & Async (CBVs, ORM, Async, Channels)
+│   └── README.md                 ← Django Syllabus & Progress Hub
+│
+├── Docker/                       ← Docker Containerization & Jenkins CI/CD
+│   └── README.md                 ← Docker & Jenkins Syllabus & Progress Hub
+│
+├── Selenium/                     ← Selenium Web Automation & Bot Development
+│   └── README.md                 ← Selenium Syllabus & Progress Hub
+│
+├── Infrastructure/               ← Infrastructure & Middleware (Kafka, Nginx, Redis, RabbitMQ, Prometheus)
+│   └── README.md                 ← Infrastructure Syllabus & Progress Hub
+│
+└── Python_Data_Stack/            ← NumPy, Pandas, Matplotlib & Seaborn
+    └── README.md                 ← Python Data Stack Syllabus & Progress Hub
 ```
 
 ---
@@ -94,5 +109,10 @@ system_design/
 | **Phase 3** | Authentication & Authorization Basics | ✅ Done |
 | **Phase 4** | Capacity Planning & Estimation (Back-of-envelope) | ✅ Done |
 | **Phase 4** | HLD Case Studies (7 systems) | 🔜 |
-| **Track 2** | [Database Practice (SQL & NoSQL)](file:///d:/system_design/SQL_NoSQL/README.md) | 🔄 In Progress |
+| **Track 2** | [Database Practice (SQL & NoSQL)](file:///d:/system_design/SQL_NoSQL/README.md) | ✅ Complete |
+| **Track 3** | [Django Core & Async](file:///d:/system_design/Django/README.md) | ✅ Complete |
+| **Track 4** | [Docker & Jenkins CI/CD Automation](file:///d:/system_design/Docker/README.md) | ✅ Complete |
+| **Track 5** | [Selenium Web Automation](file:///d:/system_design/Selenium/README.md) | ✅ Complete |
+| **Track 6** | [Infrastructure & Middleware (Kafka, Nginx, Redis, RabbitMQ, Prometheus)](file:///d:/system_design/Infrastructure/README.md) | ✅ Complete |
+| **Track 7** | [Python Data Stack (NumPy, Pandas, Viz)](file:///d:/system_design/Python_Data_Stack/README.md) | ✅ Complete |
 
