@@ -234,6 +234,28 @@ LEFT JOIN orders
 ON customers.customer_id = orders.customer_id;
 ```
 
+> [!WARNING]
+> ### ⚠️ Interview Trap: The Accidental INNER JOIN (LEFT JOIN + WHERE)
+> One of the most important concepts to understand about `LEFT JOIN`: **Adding a `WHERE` filter on the right table turns a `LEFT JOIN` into an `INNER JOIN`!**
+> 
+> ```sql
+> -- ❌ UNINTENDED: Converts LEFT JOIN into an INNER JOIN!
+> SELECT customers.customer_id, customers.first_name, orders.order_id
+> FROM customers
+> LEFT JOIN orders ON customers.customer_id = orders.customer_id
+> WHERE orders.total_amount > 100;
+> ```
+> 
+> **Why this happens:** The `WHERE` clause does not literally change the join type in the query planner. However, because `WHERE` executes **after** the join, evaluating `WHERE orders.total_amount > 100` eliminates all rows where `orders.total_amount` is `NULL` (customers without orders). This drops the unmatched left rows that `LEFT JOIN` preserved, making the result identical to an `INNER JOIN`.
+> 
+> **The Fix:** Place the condition in the `ON` clause instead of `WHERE`:
+> ```sql
+> -- ✅ CORRECT: Preserves all customers while filtering only matched orders
+> SELECT customers.customer_id, customers.first_name, orders.order_id
+> FROM customers
+> LEFT JOIN orders ON customers.customer_id = orders.customer_id AND orders.total_amount > 100;
+> ```
+
 ---
 
 ## 8. Data Modification / CRUD (`INSERT`, `UPDATE`, `DELETE`)
@@ -296,131 +318,168 @@ Relational databases require every column to have a strict data type. The most c
     *   `TIME`: Stores clock time (`HH:MM:SS`).
     *   `TIMESTAMP` / `DATETIME`: Stores combined date and time with microsecond accuracy.
 
+*   **Binary Types (Raw Bytes & Files):**
+    *   `BINARY(N)` / `VARBINARY(N)`: Fixed and variable-length raw byte strings (similar to `CHAR`/`VARCHAR`, but for binary data like cryptographic hashes).
+    *   `BLOB` (Binary Large Object): For storing large binary payloads (images, audio, PDF documents, or encrypted blobs).
+*   **Extended Temporal Types:**
+    *   `YEAR`: 2-digit or 4-digit year format (`YYYY`) supported in MySQL.
+    *   `INTERVAL`: Represents an elapsed duration of time (e.g. `'3 days'`, `'2 hours'`), supported natively in PostgreSQL and Oracle.
+*   **Semi-Structured & Modern Types:**
+    *   `JSON` / `JSONB`: Supported natively across modern databases (PostgreSQL, MySQL, SQL Server) to store and query nested document structures. `JSONB` in Postgres stores decomposed binary JSON with GIN indexing support.
+    *   `XML`: Native XML storage and XPath querying supported in SQL Server, Oracle, and PostgreSQL.
+    *   `ARRAY`: PostgreSQL feature allowing a column to store multi-dimensional arrays (e.g., `INT[]`, `TEXT[]`).
+    *   `ENUM`: Enumerated list of predefined string values (e.g., `ENUM('small', 'medium', 'large')`). Enforces strict value validation at the storage layer.
+    *   `SET`: MySQL-specific type; similar to `ENUM`, but allows a single column to store multiple choices from a predefined set.
+*   **Special Identifiers & Spatial Types:**
+    *   `UUID`: 128-bit Universally Unique Identifier. Natively supported in PostgreSQL (`UUID`); represented as `CHAR(36)` or `BINARY(16)` in MySQL.
+    *   `SPATIAL` (`GEOMETRY`, `GEOGRAPHY`, `POINT`): Used for GIS, geographic coordinates, and mapping data (PostGIS in PostgreSQL).
+    *   `MONEY`: Fixed-precision currency data type natively supported in PostgreSQL and SQL Server.
+
 ---
 
-binary types — for storing raw bytes (files, images, encrypted data):
+### 💡 Common Data Type Interview Questions
 
-BINARY(n) / VARBINARY(n) — like CHAR/VARCHAR but for binary data
-BLOB (Binary Large Object) — for large binary data, similar to how TEXT is the "large" version of VARCHAR
+| Question / Concept | Core Insight | Production Trade-off |
+| :--- | :--- | :--- |
+| **`VARCHAR` vs `CHAR`** | `CHAR(N)` is fixed length (pads spaces); `VARCHAR(N)` is dynamic. | Use `CHAR` for fixed-length data (country codes `US`, MD5/SHA256 hashes, UUIDs) to prevent length byte overhead; use `VARCHAR` for everything else. |
+| **`DECIMAL` vs `FLOAT` for Money** | `DECIMAL(P,S)` stores exact numbers; `FLOAT`/`DOUBLE` uses binary approximation (IEEE 754). | **Never use `FLOAT` for financial data.** Binary representation causes cumulative rounding errors (e.g., `0.1 + 0.2 = 0.30000000000000004`). |
+| **String longer than `VARCHAR(N)`** | Depends on SQL mode. | In **Strict Mode** (PostgreSQL default, MySQL `STRICT_TRANS_TABLES`), throws an exception. In non-strict mode, it truncates the string with a warning. |
+| **Is `NULL` a data type?** | **No.** `NULL` is a state/marker representing the absence of a value. | `NULL` can be assigned to any nullable data type. Comparisons with `= NULL` always return `UNKNOWN`; always use `IS NULL`. |
+| **Auto-Increment vs `SERIAL`** | Creates an integer column tied to a sequence counter. | PostgreSQL uses `SERIAL` or modern `IDENTITY`. MySQL uses `AUTO_INCREMENT`. SQLite uses `AUTOINCREMENT`. |
+| **`TEXT` vs `VARCHAR(MAX)`** | Legacy `TEXT` stored data out-of-page with limited string function support. | Modern engines (SQL Server) recommend `VARCHAR(MAX)` over `TEXT`. PostgreSQL handles `TEXT` and `VARCHAR` with identical internal performance (`varlena` structure). |
+| **Storage: "Why not use `BIGINT` for everything?"** | `TINYINT` (1B), `SMALLINT` (2B), `INT` (4B), `BIGINT` (8B). | At scale with billions of rows and multi-column indexes, `BIGINT` consumes 2x memory and cache space, causing higher disk I/O and lower buffer pool hit ratios. |
+| **`UUID` vs `BIGINT` for Primary Keys** | `UUID` (16B) prevents ID collisions across distributed microservices. | `UUIDv4` causes severe B-Tree index fragmentation and slower inserts due to randomness. `BIGINT` auto-increment is compact and fast, but exposes sequential business volume and collides across shards. |
 
-More temporal types:
+---
 
-YEAR (MySQL has this as a standalone type)
-INTERVAL (in PostgreSQL/Oracle) — stores a duration, like "3 days" or "2 hours"
+## 10. Database Administration Commands (MySQL vs. PostgreSQL)
 
-Semi-structured / modern types:
+| Action | MySQL Syntax | PostgreSQL Syntax (psql / SQL) |
+| :--- | :--- | :--- |
+| **Create a Database** | `CREATE DATABASE dbname;` | `CREATE DATABASE dbname;` |
+| **List All Databases** | `SHOW DATABASES;` | `\l` *(psql CLI)* or `SELECT datname FROM pg_database;` |
+| **Switch Database** | `USE dbname;` | `\c dbname` *(psql CLI)* — *Note: standard Postgres SQL has no `USE` statement* |
+| **List Tables in Current DB** | `SHOW TABLES;` | `\dt` *(psql CLI)* or `SELECT table_name FROM information_schema.tables;` |
+| **Describe Table Schema** | `DESCRIBE employees;` | `\d employees` *(psql CLI)* |
 
-JSON — most modern databases (PostgreSQL, MySQL, SQL Server) support storing and querying JSON directly
-XML — supported in SQL Server, Oracle, PostgreSQL
-ARRAY — PostgreSQL lets a column hold an array of values
-ENUM — MySQL/PostgreSQL feature where a column can only hold one value from a predefined list (e.g. ENUM('small','medium','large'))
-SET — MySQL-specific, like ENUM but can hold multiple values at once
+---
 
-Identifiers/special:
+## 11. SQL Command Categories: DDL, DML, DCL, & TCL
 
-UUID — for globally unique identifiers (PostgreSQL has a native type; others use CHAR(36))
-Spatial types (GEOMETRY, GEOGRAPHY, POINT) — for geographic/mapping data
-MONEY — SQL Server and PostgreSQL have a dedicated currency type
+SQL statements are divided into 4 core functional sub-languages:
 
-Things interviewers ask around data types (not just "name them")
-"Why VARCHAR over CHAR?" / "When would you use CHAR instead?" — you already know this, but be ready to say it out loud confidently (fixed-length data like country codes, phone extensions, hash values → CHAR; everything else → VARCHAR).
-"DECIMAL vs FLOAT — which for money and why?" — this is a classic. Always DECIMAL for money, because of exact precision.
-"What happens if you insert a string longer than VARCHAR(n)?" — depends on engine/mode: some truncate, some throw an error (MySQL in strict mode errors out; in non-strict mode it truncates with a warning).
-NULL as a concept — not a data type itself, but interviewers love asking "is NULL a data type?" (No — NULL represents "unknown/absence of value" and can apply to any type.)
-Auto-increment / SERIAL — PostgreSQL's SERIAL, MySQL's AUTO_INCREMENT — not exactly a "type" but often grouped in this conversation since it's tied to INT/BIGINT primary keys.
-TEXT vs VARCHAR(MAX) — some engines (SQL Server) don't have TEXT as the modern recommended type anymore; they use VARCHAR(MAX)/NVARCHAR(MAX) instead. Worth knowing TEXT is being phased out in some databases.
-Storage size trade-offs — "why not just use BIGINT for everything?" → wastes storage/memory at scale, slower indexing. Shows you understand why the type range hierarchy (TINYINT→SMALLINT→INT→BIGINT) exists, not just that it exists.
-UUID vs auto-increment INT for primary keys — increasingly common interview question given how popular UUIDs are now (especially distributed systems) — trade-off is UUID avoids collision across systems but is larger and slower to index than INT.
+```
+                            ┌─────────────────────────────────────────┐
+                            │           SQL SUB-LANGUAGES             │
+                            └─────────────────────────────────────────┘
+                                                 │
+            ┌──────────────────┬─────────────────┴─────────────────┬──────────────────┐
+            ▼                  ▼                                   ▼                  ▼
+   ┌─────────────────┐┌─────────────────┐                 ┌─────────────────┐┌─────────────────┐
+   │       DDL       ││       DML       │                 │       DCL       ││       TCL       │
+   │ Data Definition ││Data Manipulation│                 │  Data Control   ││Transaction Control│
+   ├─────────────────┤├─────────────────┤                 ├─────────────────┤├─────────────────┤
+   │ CREATE          ││ SELECT          │                 │ GRANT           ││ COMMIT          │
+   │ ALTER           ││ INSERT          │                 │ REVOKE          ││ ROLLBACK        │
+   │ DROP            ││ UPDATE          │                 └─────────────────┘│ SAVEPOINT       │
+   │ TRUNCATE        ││ DELETE          │                                    └─────────────────┘
+   └─────────────────┘└─────────────────┘
+```
 
-Database-level commands (PostgreSQL vs MySQL)
-Action	MySQL	PostgreSQL
-Create a database	CREATE DATABASE dbname;	CREATE DATABASE dbname; (same)
-List all databases	SHOW DATABASES;	\l (in psql CLI) or query pg_database
-Switch to a database	USE dbname;	\c dbname (in psql) — there's no USE in Postgres
-List tables in current DB	SHOW TABLES;	\dt (in psql) or query information_schema.tables
+### Production Relevance & Mapping to ACID
 
-ALTER vs UPDATE — the core distinction you're reaching for
+In real-world backend applications (e.g. Django, FastAPI with SQLAlchemy):
+*   **Transaction Control (TCL):** Essential for business workflows (e.g. transferring money from Account A to Account B). If the server crashes mid-flight, a partial state cannot be committed.
+    *   **Atomicity:** `COMMIT` and `ROLLBACK` guarantee all-or-nothing execution.
+    *   **Consistency:** Schema rules, foreign keys, and constraints are validated before committing.
+    *   **Isolation:** `SAVEPOINT` and isolation levels (`READ COMMITTED`, `REPEATABLE READ`, `SERIALIZABLE`) control inter-transaction visibility.
+    *   **Durability:** Once `COMMIT` succeeds, write-ahead logs (WAL) ensure durability across power outages.
+*   **Data Control (DCL):** Security segregation. Web services connect with unprivileged service accounts (`GRANT SELECT, INSERT`), analytics tools use read-only roles, and migrations run under elevated DDL roles.
 
-This is a DDL vs DML distinction, and it's a very common interview question:
+---
 
-ALTER = DDL (Data Definition Language) — changes the structure of a table itself (not the data inside it):
+### Key Comparison 1: `ALTER` vs. `UPDATE`
 
-sql
+> [!NOTE]
+> *   **`ALTER` = DDL:** Modifies the **table schema/structure** (columns, data types, constraints).
+> *   **`UPDATE` = DML:** Modifies the **data values inside rows**, leaving the table structure unchanged.
+
+```sql
+-- DDL: Changes table schema (blueprint)
 ALTER TABLE employees ADD COLUMN age INT;
 ALTER TABLE employees DROP COLUMN age;
 ALTER TABLE employees RENAME COLUMN age TO emp_age;
 ALTER TABLE employees ALTER COLUMN emp_age TYPE BIGINT;  -- PostgreSQL
 
-UPDATE = DML (Data Manipulation Language) — changes the data/values inside existing rows, not the structure:
+-- DML: Changes data inside existing records
+UPDATE employees 
+SET salary = salary * 1.10 
+WHERE department_id = 4;
+```
 
-sql
-UPDATE employees SET age = 30 WHERE id = 5;
+---
 
-So your instinct was close but slightly off — it's not "ALTER is table, UPDATE is column." It's:
+### Key Comparison 2: `DELETE` vs. `TRUNCATE`
 
-ALTER → changes the table's schema/blueprint (add/remove/rename columns, change column types, add constraints)
-UPDATE → changes the actual data values stored in rows
-DELETE vs TRUNCATE (another classic pair)
+A classic interview comparison regarding data removal strategies:
 
-Both remove data, but very differently:
+| Feature | `DELETE` | `TRUNCATE` |
+| :--- | :--- | :--- |
+| **Command Category** | **DML** (Data Manipulation Language) | **DDL** (Data Definition Language) |
+| **Target Scope** | Specific rows using a `WHERE` clause, or all rows | **ALL rows in the table** (`WHERE` is not allowed) |
+| **Execution Speed** | **Slower** — scans and logs deletion for each individual row in WAL | **Extremely Fast** — deallocates underlying storage data pages |
+| **Rollback Support** | **Yes** (fully transactional inside `BEGIN ... ROLLBACK`) | **Engine dependent** (PostgreSQL: Yes; MySQL: No, causes implicit commit) |
+| **Auto-Increment Counter**| **Does not reset** identity / auto-increment counter | **Resets** identity counter back to initial seed value |
+| **Triggers** | Fires row-level `ON DELETE` triggers | **Bypasses triggers** (does not fire row-level triggers) |
 
-	DELETE	TRUNCATE
-Type	DML	DDL
-Removes	Specific rows (with WHERE) or all rows	ALL rows, no WHERE allowed
-Speed	Slower (logs each row deletion)	Much faster (deallocates data pages)
-Can rollback?	Yes (if in a transaction)	Depends on DB — in Postgres, yes (transactional); in MySQL, no (auto-commits)
-Resets auto-increment/identity?	No	Yes, typically resets it
-Triggers fire?	Yes	Usually no
-sql
-DELETE FROM employees WHERE department = 'HR';  -- targeted
-TRUNCATE TABLE employees;                          -- wipes everything, fast
-The full DDL/DML/DCL/TCL picture (worth knowing as a category)
-DDL (structure): CREATE, ALTER, DROP, TRUNCATE
-DML (data): SELECT, INSERT, UPDATE, DELETE
-DCL (permissions): GRANT, REVOKE
-TCL (transactions): COMMIT, ROLLBACK, SAVEPOINT
+```sql
+-- DML: Row-by-row deletion with transaction logging
+DELETE FROM employees 
+WHERE department_id = 5;
 
-Interviewers love asking "is TRUNCATE DDL or DML?" as a trick question — it's DDL, which is why it can't be easily rolled back in most engines and resets auto-increment counters, unlike DELETE.
+-- DDL: Instant table truncation, resets sequence
+TRUNCATE TABLE employees;
+```
 
+> [!TIP]
+> **Interview Trick Question:** *"Is `TRUNCATE` a DDL or DML statement?"*  
+> **Answer:** `TRUNCATE` is **DDL**. It alters table allocation pointers rather than deleting individual rows, which is why it cannot accept a `WHERE` clause and resets auto-increment sequences.
 
-Then you get into real backend work (Django, in your case) and suddenly:
+---
 
-Transactions (TCL) matter because you're doing things like "deduct money from account A, add money to account B" — and if the server crashes between those two steps, you cannot have half a transaction stuck in your database. That's literally where ACID comes from.
-Permissions (DCL) matter because now there isn't just "you" using the database — there's your app's service account, maybe a read-only analytics user, maybe a junior dev who shouldn't be able to DROP TABLE in production.
+## 12. Schema Definition & Table Design (`CREATE TABLE`)
 
-Since you mentioned ACID — that maps really cleanly onto why TCL exists at all:
+### Standard Production Table Creation
 
-Atomicity → the whole reason COMMIT/ROLLBACK exist. A transaction either fully happens or fully doesn't.
-Consistency → the database moves from one valid state to another (constraints, foreign keys aren't violated mid-transaction).
-Isolation → this is where things like SAVEPOINT and isolation levels (READ COMMITTED, SERIALIZABLE, etc.) come in — controlling what one transaction can "see" while another is in progress.
-Durability → once COMMIT happens, it's on disk, survives a crash.
-
-
-Basic CREATE TABLE syntax
-sql
+```sql
 CREATE TABLE employees (
     id SERIAL PRIMARY KEY,
     first_name VARCHAR(50) NOT NULL,
     last_name VARCHAR(50) NOT NULL,
     email VARCHAR(100) UNIQUE,
     age INT,
-    salary DECIMAL(10,2),
+    salary DECIMAL(10, 2) NOT NULL,
     department_id INT,
     hired_at TIMESTAMP DEFAULT NOW()
 );
+```
 
-Let's break down every piece here, since each one tends to show up as a separate interview question.
+### Table Constraints Summary
 
-Constraints — the real substance of table design
-Constraint	What it does
-PRIMARY KEY	Uniquely identifies each row. Auto-implies NOT NULL + UNIQUE.
-NOT NULL	Column can't be empty
-UNIQUE	No two rows can share this value (but NULLs are allowed, and multiple NULLs are fine)
-DEFAULT value	If nothing's provided on insert, use this value
-CHECK (condition)	Custom validation rule, e.g. CHECK (age >= 18)
-FOREIGN KEY	Links to a primary key in another table (enforces referential integrity)
-Foreign keys — a common follow-up
-sql
+| Constraint | Enforcement Rule | Production Purpose |
+| :--- | :--- | :--- |
+| **`PRIMARY KEY`** | Uniquely identifies each row (implicitly enforces `NOT NULL` + `UNIQUE`). | Clustered index anchor; entity integrity. |
+| **`NOT NULL`** | Rejects `NULL` insertions. | Prevents missing required attributes. |
+| **`UNIQUE`** | Disallows duplicate non-null entries. | Enforces uniqueness (e.g. emails, usernames). |
+| **`DEFAULT value`** | Provides fallback if attribute is omitted on `INSERT`. | Timestamps (`NOW()`), default status flags (`'PENDING'`). |
+| **`CHECK (condition)`**| Validates boolean expression on insert/update. | Domain validation (e.g. `CHECK (age >= 18)`). |
+| **`FOREIGN KEY`** | References primary key of another table. | Enforces relational referential integrity. |
+
+---
+
+### Foreign Keys & Referential Integrity Actions
+
+```sql
 CREATE TABLE departments (
     id SERIAL PRIMARY KEY,
     name VARCHAR(100) NOT NULL
@@ -428,54 +487,94 @@ CREATE TABLE departments (
 
 CREATE TABLE employees (
     id SERIAL PRIMARY KEY,
-    name VARCHAR(50),
-    department_id INT REFERENCES departments(id)
+    name VARCHAR(50) NOT NULL,
+    department_id INT,
+    CONSTRAINT fk_department
+        FOREIGN KEY (department_id) 
+        REFERENCES departments(id) 
+        ON DELETE CASCADE
 );
+```
 
-Or with more control:
+| Referential Action | Behavior on Parent Deletion | When to Use |
+| :--- | :--- | :--- |
+| **`ON DELETE CASCADE`** | Deletes all matching child rows automatically. | Owned child entities (e.g. Order Items when Order is deleted). |
+| **`ON DELETE SET NULL`** | Sets child foreign key column to `NULL`. | Optional associations (e.g. Employee remains, department set to null). |
+| **`ON DELETE RESTRICT` / `NO ACTION`** | Rejects parent deletion with an error if child rows exist. | Strict dependencies (e.g. Prevent deleting Customer with active orders). |
 
-sql
-department_id INT,
-FOREIGN KEY (department_id) REFERENCES departments(id) ON DELETE CASCADE
+---
 
-ON DELETE CASCADE / ON DELETE SET NULL / ON DELETE RESTRICT control what happens to child rows when the parent row is deleted — this is a very common interview question because it tests whether you understand referential integrity, not just syntax.
+### Identity & Primary Key Strategies
 
-SERIAL — PostgreSQL's auto-increment
+#### PostgreSQL `SERIAL` vs. Standard `GENERATED AS IDENTITY`
 
-Since you mentioned Postgres specifically: SERIAL is Postgres's shorthand for auto-incrementing integers (MySQL uses AUTO_INCREMENT instead, which you can't use in Postgres). Under the hood, SERIAL creates an integer column plus a sequence object. Newer Postgres also supports the SQL-standard GENERATED ALWAYS AS IDENTITY, which is now often preferred over SERIAL:
+```sql
+-- Traditional PostgreSQL auto-increment:
+id SERIAL PRIMARY KEY
 
-sql
+-- Modern SQL:2003 Standard (Preferred in PostgreSQL 10+):
 id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY
-Composite primary key (multiple columns together)
-sql
+```
+
+> [!NOTE]
+> `GENERATED ALWAYS AS IDENTITY` adheres to the ANSI SQL standard and prevents accidental manual inserts into the auto-increment column without explicit `OVERRIDING SYSTEM VALUE`.
+
+#### Composite Primary Keys
+
+Used in junction tables for many-to-many relationships:
+
+```sql
 CREATE TABLE enrollments (
     student_id INT,
     course_id INT,
-    enrolled_at DATE,
-    PRIMARY KEY (student_id, course_id)
+    enrolled_at DATE DEFAULT CURRENT_DATE,
+    PRIMARY KEY (student_id, course_id),
+    FOREIGN KEY (student_id) REFERENCES students(id) ON DELETE CASCADE,
+    FOREIGN KEY (course_id) REFERENCES courses(id) ON DELETE CASCADE
 );
-CREATE TABLE variations worth knowing
-sql
--- avoid error if table already exists
-CREATE TABLE IF NOT EXISTS employees (...);
+```
 
--- create a table from the result of a query (copies structure + data)
+---
+
+### Advanced `CREATE TABLE` Patterns
+
+```sql
+-- 1. Avoid error if table already exists
+CREATE TABLE IF NOT EXISTS customers (...);
+
+-- 2. Create Table As Select (CTAS): copies table structure AND data
 CREATE TABLE senior_employees AS
-SELECT * FROM employees WHERE age > 50;
+SELECT * FROM employees 
+WHERE age >= 50;
 
--- create an empty table with same structure only (no data)
-CREATE TABLE employees_copy (LIKE employees INCLUDING ALL);
-Quick note on ALTER (since we discussed this earlier)
+-- 3. Copy schema blueprint only (no data copied)
+CREATE TABLE employees_backup (LIKE employees INCLUDING ALL);
+```
 
-Once the table exists, this is where ALTER comes back in:
+---
 
-sql
+## 13. Schema Modification (`ALTER TABLE`)
+
+Once a table is created and contains live production data, use `ALTER TABLE` to evolve the schema without downtime:
+
+```sql
+-- Add a new column with constraints
 ALTER TABLE employees ADD COLUMN phone VARCHAR(15);
-ALTER TABLE employees ALTER COLUMN salary SET DEFAULT 0;
-ALTER TABLE employees ADD CONSTRAINT chk_age CHECK (age >= 18);
-'
 
-Yes — and this is one of the most important things to understand about LEFT JOIN. The key is that WHERE doesn't literally change the join type. The filtering done by WHERE removes the NULL rows that the LEFT JOIN created, making the final result look like an INNER JOIN.
+-- Set a default value for future inserts
+ALTER TABLE employees ALTER COLUMN salary SET DEFAULT 0.00;
+
+-- Add a business constraint
+ALTER TABLE employees ADD CONSTRAINT chk_emp_age CHECK (age >= 18);
+
+-- Rename a column
+ALTER TABLE employees RENAME COLUMN phone TO mobile_phone;
+
+-- Drop an obsolete column
+ALTER TABLE employees DROP COLUMN mobile_phone;
+```
+
+---
 
 ## 📝 Practice Exercises
 
