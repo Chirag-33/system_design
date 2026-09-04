@@ -22,9 +22,9 @@ Welcome to the **Docker & Jenkins CI/CD Mastery Roadmap**! This guide covers con
 
 | File | Topic | Key Concepts Covered | Status |
 | :--- | :--- | :--- | :--- |
-| [01_Docker_Core_Concepts_and_Architecture.md](file:///d:/system_design/Docker/01_Docker_Core_Concepts_and_Architecture.md) | **Docker Core Architecture** | Layer immutability, CoW, caching optimization, process model & PID 1 problem, `tini` init, named volumes vs bind mounts vs `tmpfs`, container networks (bridge, host, overlay), port forwarding (`0.0.0.0`) | ✅ Done |
-| [02_Dockerfile_Compose_and_Production_Patterns.md](file:///d:/system_design/Docker/02_Dockerfile_Compose_and_Production_Patterns.md) | **Dockerfile & Compose Patterns** | Production Dockerfile, `.dockerignore`, `ENTRYPOINT` vs `CMD` exec form, `ARG` vs `ENV` secret security, `docker-compose.yml` (`depends_on` + healthcheck), non-root execution, log rotation | ✅ Done |
-| [03_Jenkins_CI_CD_Pipelines_and_Automation.md](file:///d:/system_design/Docker/03_Jenkins_CI_CD_Pipelines_and_Automation.md) | **Jenkins CI/CD Pipelines** | Declarative syntax (`pipeline`, `agent`, `stages`, `post`), secrets management (`withCredentials`), Webhooks vs SCM polling vs Cron, artifacts archiving vs caching, end-to-end deployment pipeline | ✅ Done |
+| [01_Docker_Core_Concepts_and_Architecture.md](./01_Docker_Core_Concepts_and_Architecture.md) | **Docker Core Architecture** | Layer immutability, CoW, caching optimization, process model & PID 1 problem, `tini` init, named volumes vs bind mounts vs `tmpfs`, container networks (bridge, host, overlay), port forwarding (`0.0.0.0`) | ✅ Done |
+| [02_Dockerfile_Compose_and_Production_Patterns.md](./02_Dockerfile_Compose_and_Production_Patterns.md) | **Dockerfile & Compose Patterns** | Production Dockerfile, `.dockerignore`, `ENTRYPOINT` vs `CMD` exec form, `ARG` vs `ENV` secret security, `docker-compose.yml` (`depends_on` + healthcheck), non-root execution, log rotation | ✅ Done |
+| [03_Jenkins_CI_CD_Pipelines_and_Automation.md](./03_Jenkins_CI_CD_Pipelines_and_Automation.md) | **Jenkins CI/CD Pipelines** | Declarative syntax (`pipeline`, `agent`, `stages`, `post`), secrets management (`withCredentials`), Webhooks vs SCM polling vs Cron, artifacts archiving vs caching, end-to-end deployment pipeline | ✅ Done |
 
 ---
 

@@ -22,7 +22,7 @@ Welcome to the **SQL & NoSQL Database Mastery Roadmap**! This section of the stu
 ## 🟢 Part 1: The Complete SQL Roadmap
 SQL (Structured Query Language) databases are relational, storing data in rigid, structured tables. They are optimal for transaction-heavy systems (OLTP) and complex relationship querying.
 
-### 1. SQL Basic Topics (File: [SQL_01_Basics.md](file:///d:/system_design/SQL_NoSQL/SQL_01_Basics.md))
+### 1. SQL Basic Topics (File: [SQL_01_Basics.md](./SQL_01_Basics.md))
 *   **Basic Querying:** Master `SELECT` to fetch columns, `FROM` to choose tables, and `DISTINCT` to filter duplicates.
 *   **Filtering Data:** Write precise filter conditions using `WHERE` with `=`, `>`, `<`, `AND`, `OR`, `NOT`, `IN`, and `BETWEEN`.
 *   **Pattern Matching:** Search text patterns using `LIKE` with wildcards (`%` for multi-character, `_` for single-character).
@@ -92,6 +92,6 @@ NoSQL databases offer schemaless data models optimized for horizontal scaling, l
 
 | Topic Level | SQL Files | NoSQL Files | Status |
 | :--- | :--- | :--- | :--- |
-| **🟢 Basics** | [SQL_01_Basics.md](file:///d:/system_design/SQL_NoSQL/SQL_01_Basics.md) | [NoSQL_01_Basics.md](file:///d:/system_design/SQL_NoSQL/NoSQL_01_Basics.md) | ✅ Done |
-| **🟡 Intermediate** | [SQL_02_Intermediate.md](file:///d:/system_design/SQL_NoSQL/SQL_02_Intermediate.md) | [NoSQL_02_Intermediate.md](file:///d:/system_design/SQL_NoSQL/NoSQL_02_Intermediate.md) | ✅ Done |
-| **🔴 Advanced** | [SQL_03_Advanced.md](file:///d:/system_design/SQL_NoSQL/SQL_03_Advanced.md) | [NoSQL_03_Advanced.md](file:///d:/system_design/SQL_NoSQL/NoSQL_03_Advanced.md) | ✅ Done |
+| **🟢 Basics** | [SQL_01_Basics.md](./SQL_01_Basics.md) | [NoSQL_01_Basics.md](./NoSQL_01_Basics.md) | ✅ Done |
+| **🟡 Intermediate** | [SQL_02_Intermediate.md](./SQL_02_Intermediate.md) | [NoSQL_02_Intermediate.md](./NoSQL_02_Intermediate.md) | ✅ Done |
+| **🔴 Advanced** | [SQL_03_Advanced.md](./SQL_03_Advanced.md) | [NoSQL_03_Advanced.md](./NoSQL_03_Advanced.md) | ✅ Done |

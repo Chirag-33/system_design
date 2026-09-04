@@ -22,9 +22,9 @@ Welcome to the **Selenium Web Automation Mastery Roadmap**! This guide covers br
 
 | File | Topic | Key Concepts Covered | Status |
 | :--- | :--- | :--- | :--- |
-| [01_Selenium_WebDriver_Foundations_and_Locators.md](file:///d:/system_design/Selenium/01_Selenium_WebDriver_Foundations_and_Locators.md) | **WebDriver Architecture & Locators** | W3C WebDriver Protocol, browser control methods, window/tab switching (`switch_to.window`), iframe & alert handling, locator strategy comparison (`By.ID`, `CSS_SELECTOR`, `XPATH`), selector fragility analysis | ✅ Done |
-| [02_Waits_ActionChains_and_Session_Persistence.md](file:///d:/system_design/Selenium/02_Waits_ActionChains_and_Session_Persistence.md) | **Waits, Actions & Sessions** | Implicit vs Explicit (`WebDriverWait` + `expected_conditions`), `ActionChains` (hover, drag-and-drop, right-click), `execute_script()`, cookie serialization (`pickle`), proxy header injection (`selenium-wire`) | ✅ Done |
-| [03_Selenium_Bot_Automation_and_Best_Practices.md](file:///d:/system_design/Selenium/03_Selenium_Bot_Automation_and_Best_Practices.md) | **Production Bots & CI/CD** | Headless Chrome options, stealth anti-detection (`navigator.webdriver` spoofing), robust exception handling (`StaleElementReferenceException`), refactored scheduled WhatsApp bot, Dockerized Selenium CI runner | ✅ Done |
+| [01_Selenium_WebDriver_Foundations_and_Locators.md](./01_Selenium_WebDriver_Foundations_and_Locators.md) | **WebDriver Architecture & Locators** | W3C WebDriver Protocol, browser control methods, window/tab switching (`switch_to.window`), iframe & alert handling, locator strategy comparison (`By.ID`, `CSS_SELECTOR`, `XPATH`), selector fragility analysis | ✅ Done |
+| [02_Waits_ActionChains_and_Session_Persistence.md](./02_Waits_ActionChains_and_Session_Persistence.md) | **Waits, Actions & Sessions** | Implicit vs Explicit (`WebDriverWait` + `expected_conditions`), `ActionChains` (hover, drag-and-drop, right-click), `execute_script()`, cookie serialization (`pickle`), proxy header injection (`selenium-wire`) | ✅ Done |
+| [03_Selenium_Bot_Automation_and_Best_Practices.md](./03_Selenium_Bot_Automation_and_Best_Practices.md) | **Production Bots & CI/CD** | Headless Chrome options, stealth anti-detection (`navigator.webdriver` spoofing), robust exception handling (`StaleElementReferenceException`), refactored scheduled WhatsApp bot, Dockerized Selenium CI runner | ✅ Done |
 
 ---
 

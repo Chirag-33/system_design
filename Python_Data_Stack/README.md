@@ -24,10 +24,10 @@ Welcome to the **Python Data Stack Mastery Guide**! This section covers the core
 
 | File | Topic | Focus Areas | Status |
 | :--- | :--- | :--- | :--- |
-| [01_NumPy_Basics_and_Vectorization.md](file:///d:/system_design/Python_Data_Stack/01_NumPy_Basics_and_Vectorization.md) | **NumPy Foundations** | `ndarray`, Memory layout, Indexing/Slicing, Vectorization, Broadcasting, Linear Algebra | ✅ Done |
-| [02_Pandas_DataFrames_and_Cleaning.md](file:///d:/system_design/Python_Data_Stack/02_Pandas_DataFrames_and_Cleaning.md) | **Pandas Core & Cleaning** | Series & DataFrames, I/O, `.loc`/`.iloc`, Filtering, Missing Data, String/Type ops | ✅ Done |
-| [03_Pandas_Advanced_Aggregations_and_Joins.md](file:///d:/system_design/Python_Data_Stack/03_Pandas_Advanced_Aggregations_and_Joins.md) | **Pandas Advanced Ops** | `groupby`, Aggregations, Pivot tables, `merge`/`concat`, Time-series, Memory optimization | ✅ Done |
-| [04_Visualization_Matplotlib_and_Seaborn.md](file:///d:/system_design/Python_Data_Stack/04_Visualization_Matplotlib_and_Seaborn.md) | **Data Visualization** | Matplotlib Figure/Axes, Line/Scatter/Bar/Hist, Seaborn Heatmaps/Pairplots, Subplots | ✅ Done |
+| [01_NumPy_Basics_and_Vectorization.md](./01_NumPy_Basics_and_Vectorization.md) | **NumPy Foundations** | `ndarray`, Memory layout, Indexing/Slicing, Vectorization, Broadcasting, Linear Algebra | ✅ Done |
+| [02_Pandas_DataFrames_and_Cleaning.md](./02_Pandas_DataFrames_and_Cleaning.md) | **Pandas Core & Cleaning** | Series & DataFrames, I/O, `.loc`/`.iloc`, Filtering, Missing Data, String/Type ops | ✅ Done |
+| [03_Pandas_Advanced_Aggregations_and_Joins.md](./03_Pandas_Advanced_Aggregations_and_Joins.md) | **Pandas Advanced Ops** | `groupby`, Aggregations, Pivot tables, `merge`/`concat`, Time-series, Memory optimization | ✅ Done |
+| [04_Visualization_Matplotlib_and_Seaborn.md](./04_Visualization_Matplotlib_and_Seaborn.md) | **Data Visualization** | Matplotlib Figure/Axes, Line/Scatter/Bar/Hist, Seaborn Heatmaps/Pairplots, Subplots | ✅ Done |
 
 ---
 

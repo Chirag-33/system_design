@@ -8,8 +8,8 @@ A comprehensive, structured guide to Django internals — covering the full requ
 
 | File | Topic | Topics Covered | Status |
 | :--- | :--- | :--- | :--- |
-| [01_Django_CBV_Lifecycle_and_Request_Response.md](file:///d:/system_design/Django/01_Django_CBV_Lifecycle_and_Request_Response.md) | **CBV Lifecycle, Request Pipeline & Async** | `setup()`, `dispatch()`, `http_method_not_allowed()`, Nginx→App Server→Middleware→View, DRF inner lifecycle, WSGI vs ASGI, Async views (`async def`), `sync_to_async`, Async ORM & `SynchronousOnlyOperation` trap, Django Channels (WebSockets) | ✅ Done |
-| [02_Django_Models_Validation_Signals_and_ORM.md](file:///d:/system_design/Django/02_Django_Models_Validation_Signals_and_ORM.md) | **Models, Signals, Transactions & ORM** | `clean()`, `full_clean()`, signal pitfalls, `update_fields`, multi-DB, constraints vs validation, indexes, abstract/proxy/multi-table inheritance, `transaction.atomic()`, `F()`, `Q()`, bulk ops | ✅ Done |
+| [01_Django_CBV_Lifecycle_and_Request_Response.md](./01_Django_CBV_Lifecycle_and_Request_Response.md) | **CBV Lifecycle, Request Pipeline & Async** | `setup()`, `dispatch()`, `http_method_not_allowed()`, Nginx→App Server→Middleware→View, DRF inner lifecycle, WSGI vs ASGI, Async views (`async def`), `sync_to_async`, Async ORM & `SynchronousOnlyOperation` trap, Django Channels (WebSockets) | ✅ Done |
+| [02_Django_Models_Validation_Signals_and_ORM.md](./02_Django_Models_Validation_Signals_and_ORM.md) | **Models, Signals, Transactions & ORM** | `clean()`, `full_clean()`, signal pitfalls, `update_fields`, multi-DB, constraints vs validation, indexes, abstract/proxy/multi-table inheritance, `transaction.atomic()`, `F()`, `Q()`, bulk ops | ✅ Done |
 
 ---
 

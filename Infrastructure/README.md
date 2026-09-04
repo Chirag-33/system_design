@@ -23,10 +23,10 @@ Welcome to the **Infrastructure & Middleware Mastery Roadmap**! This section of 
 
 | File | Topic | Key Concepts Covered | Status |
 | :--- | :--- | :--- | :--- |
-| [01_Kafka_and_RabbitMQ_Messaging_Deep_Dive.md](file:///d:/system_design/Infrastructure/01_Kafka_and_RabbitMQ_Messaging_Deep_Dive.md) | **Kafka & RabbitMQ** | Log-based commit log vs AMQP queue, Topics & Partitions, Consumer Groups, Exchange routing types (Direct, Fanout, Topic, Headers), Message retention & replayability | ✅ Done |
-| [02_Nginx_Reverse_Proxy_and_Load_Balancing.md](file:///d:/system_design/Infrastructure/02_Nginx_Reverse_Proxy_and_Load_Balancing.md) | **Nginx Reverse Proxy** | Forward vs Reverse Proxy, Load balancing algorithms (`least_conn`, `ip_hash`, round-robin), SSL/TLS termination, static asset caching, rate limiting (`limit_req`) | ✅ Done |
-| [03_Redis_In_Memory_Data_Store_and_Caching.md](file:///d:/system_design/Infrastructure/03_Redis_In_Memory_Data_Store_and_Caching.md) | **Redis Data Store** | Single-threaded event loop, Data structures (Strings, Hashes, Lists, Sets, ZSet), Persistence (RDB vs AOF), Memory Eviction (LRU vs LFU), Cache-Aside, Redlock | ✅ Done |
-| [04_Prometheus_Monitoring_and_Metrics.md](file:///d:/system_design/Infrastructure/04_Prometheus_Monitoring_and_Metrics.md) | **Prometheus Monitoring** | Pull-based scraping architecture, 4 metric types (Counter, Gauge, Histogram, Summary), PromQL query language (`rate`, `histogram_quantile`), `/metrics` exposition | ✅ Done |
+| [01_Kafka_and_RabbitMQ_Messaging_Deep_Dive.md](./01_Kafka_and_RabbitMQ_Messaging_Deep_Dive.md) | **Kafka & RabbitMQ** | Log-based commit log vs AMQP queue, Topics & Partitions, Consumer Groups, Exchange routing types (Direct, Fanout, Topic, Headers), Message retention & replayability | ✅ Done |
+| [02_Nginx_Reverse_Proxy_and_Load_Balancing.md](./02_Nginx_Reverse_Proxy_and_Load_Balancing.md) | **Nginx Reverse Proxy** | Forward vs Reverse Proxy, Load balancing algorithms (`least_conn`, `ip_hash`, round-robin), SSL/TLS termination, static asset caching, rate limiting (`limit_req`) | ✅ Done |
+| [03_Redis_In_Memory_Data_Store_and_Caching.md](./03_Redis_In_Memory_Data_Store_and_Caching.md) | **Redis Data Store** | Single-threaded event loop, Data structures (Strings, Hashes, Lists, Sets, ZSet), Persistence (RDB vs AOF), Memory Eviction (LRU vs LFU), Cache-Aside, Redlock | ✅ Done |
+| [04_Prometheus_Monitoring_and_Metrics.md](./04_Prometheus_Monitoring_and_Metrics.md) | **Prometheus Monitoring** | Pull-based scraping architecture, 4 metric types (Counter, Gauge, Histogram, Summary), PromQL query language (`rate`, `histogram_quantile`), `/metrics` exposition | ✅ Done |
 
 ---
 

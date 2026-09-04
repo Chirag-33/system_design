@@ -109,10 +109,10 @@ system_design/
 | **Phase 3** | Authentication & Authorization Basics | ✅ Done |
 | **Phase 4** | Capacity Planning & Estimation (Back-of-envelope) | ✅ Done |
 | **Phase 4** | HLD Case Studies (7 systems) | 🔜 |
-| **Track 2** | [Database Practice (SQL & NoSQL)](file:///d:/system_design/SQL_NoSQL/README.md) | ✅ Complete |
-| **Track 3** | [Django Core & Async](file:///d:/system_design/Django/README.md) | ✅ Complete |
-| **Track 4** | [Docker & Jenkins CI/CD Automation](file:///d:/system_design/Docker/README.md) | ✅ Complete |
-| **Track 5** | [Selenium Web Automation](file:///d:/system_design/Selenium/README.md) | ✅ Complete |
-| **Track 6** | [Infrastructure & Middleware (Kafka, Nginx, Redis, RabbitMQ, Prometheus)](file:///d:/system_design/Infrastructure/README.md) | ✅ Complete |
-| **Track 7** | [Python Data Stack (NumPy, Pandas, Viz)](file:///d:/system_design/Python_Data_Stack/README.md) | ✅ Complete |
+| **Track 2** | [Database Practice (SQL & NoSQL)](./SQL_NoSQL/README.md) | ✅ Complete |
+| **Track 3** | [Django Core & Async](./Django/README.md) | ✅ Complete |
+| **Track 4** | [Docker & Jenkins CI/CD Automation](./Docker/README.md) | ✅ Complete |
+| **Track 5** | [Selenium Web Automation](./Selenium/README.md) | ✅ Complete |
+| **Track 6** | [Infrastructure & Middleware (Kafka, Nginx, Redis, RabbitMQ, Prometheus)](./Infrastructure/README.md) | ✅ Complete |
+| **Track 7** | [Python Data Stack (NumPy, Pandas, Viz)](./Python_Data_Stack/README.md) | ✅ Complete |
 
