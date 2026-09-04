@@ -65,6 +65,9 @@ system_design/
 ├── Django/                       ← Django Core & Async (CBVs, ORM, Async, Channels)
 │   └── README.md                 ← Django Syllabus & Progress Hub
 │
+├── Fastapi/                      ← FastAPI, Pydantic v2, SQLAlchemy 2.0 & Alembic
+│   └── README.md                 ← FastAPI Syllabus & Progress Hub
+│
 ├── Docker/                       ← Docker Containerization & Jenkins CI/CD
 │   └── README.md                 ← Docker & Jenkins Syllabus & Progress Hub
 │
@@ -111,8 +114,9 @@ system_design/
 | **Phase 4** | HLD Case Studies (7 systems) | 🔜 |
 | **Track 2** | [Database Practice (SQL & NoSQL)](./SQL_NoSQL/README.md) | ✅ Complete |
 | **Track 3** | [Django Core & Async](./Django/README.md) | ✅ Complete |
-| **Track 4** | [Docker & Jenkins CI/CD Automation](./Docker/README.md) | ✅ Complete |
-| **Track 5** | [Selenium Web Automation](./Selenium/README.md) | ✅ Complete |
-| **Track 6** | [Infrastructure & Middleware (Kafka, Nginx, Redis, RabbitMQ, Prometheus)](./Infrastructure/README.md) | ✅ Complete |
-| **Track 7** | [Python Data Stack (NumPy, Pandas, Viz)](./Python_Data_Stack/README.md) | ✅ Complete |
+| **Track 4** | [FastAPI & Modern Async Stack](./Fastapi/README.md) | ✅ Complete |
+| **Track 5** | [Docker & Jenkins CI/CD Automation](./Docker/README.md) | ✅ Complete |
+| **Track 6** | [Selenium Web Automation](./Selenium/README.md) | ✅ Complete |
+| **Track 7** | [Infrastructure & Middleware (Kafka, Nginx, Redis, RabbitMQ, Prometheus)](./Infrastructure/README.md) | ✅ Complete |
+| **Track 8** | [Python Data Stack (NumPy, Pandas, Viz)](./Python_Data_Stack/README.md) | ✅ Complete |
 
