@@ -298,7 +298,7 @@ Relational databases require every column to have a strict data type. The most c
 
 ---
 
-inary types — for storing raw bytes (files, images, encrypted data):
+binary types — for storing raw bytes (files, images, encrypted data):
 
 BINARY(n) / VARBINARY(n) — like CHAR/VARCHAR but for binary data
 BLOB (Binary Large Object) — for large binary data, similar to how TEXT is the "large" version of VARCHAR
