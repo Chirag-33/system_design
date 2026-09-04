@@ -1,0 +1,398 @@
+Yes — and this is actually one of the most important differences between SQL and MongoDB.
+
+What you're noticing is correct: when you first learn SQL, you spend a lot of time on things like:
+
+VARCHAR
+INT
+DATE
+NOT NULL
+UNIQUE
+PRIMARY KEY
+FOREIGN KEY
+DEFAULT
+CHECK
+etc.
+
+With MongoDB, you don't normally define all of that when creating a collection.
+
+But that doesn't mean MongoDB has no data types or constraints. It handles them differently.
+
+1. MongoDB absolutely has data types
+
+MongoDB stores data as BSON (Binary JSON), and BSON has its own data types.
+
+For example:
+
+{
+  name: "John",                  // String
+  age: 25,                      // Int
+  salary: 50000.50,             // Double/Decimal depending on value
+  isActive: true,               // Boolean
+  birthDate: ISODate(...),      // Date
+  address: { ... },             // Embedded document
+  skills: ["Java", "MongoDB"],  // Array
+  _id: ObjectId(...)            // ObjectId
+}
+
+Some important MongoDB/BSON types are:
+
+MongoDB type	Example
+String	"John"
+Int32	25
+Int64 / Long	NumberLong(25)
+Double	25.5
+Decimal128	Decimal128("25.50")
+Boolean	true
+Date	ISODate(...)
+ObjectId	ObjectId(...)
+Array	["Java", "Python"]
+Object / Document	{ city: "London" }
+Null	null
+Binary	Binary data
+Timestamp	MongoDB timestamp
+
+So MongoDB does have data types.
+
+The difference is that you generally don't declare them beforehand like:
+
+CREATE TABLE users (
+    name VARCHAR(100),
+    age INT,
+    birth_date DATE
+);
+
+Instead, you simply insert documents:
+
+{
+  name: "John",
+  age: 25,
+  birthDate: ISODate("2000-01-01")
+}
+2. Why doesn't MongoDB force you to define the types?
+
+Because MongoDB is schema-flexible.
+
+You could have:
+
+{
+  name: "John",
+  age: 25
+}
+
+and another document:
+
+{
+  name: "Alice",
+  age: 30,
+  phone: "123456789"
+}
+
+and another:
+
+{
+  name: "Bob",
+  age: "twenty five"
+}
+
+MongoDB can technically store all of them in the same collection.
+
+That's the flexibility you were seeing earlier.
+
+But there's an important catch:
+
+Flexible schema doesn't mean you should allow completely random data.
+
+For a real application, you often do want constraints.
+
+And MongoDB gives you ways to enforce them.
+
+3. What about NOT NULL?
+
+In SQL:
+
+name VARCHAR(100) NOT NULL
+
+means:
+
+Every row must have a name.
+
+MongoDB doesn't automatically require a field to exist.
+
+You could have:
+
+{ name: "John" }
+
+and:
+
+{ age: 25 }
+
+in the same collection.
+
+But MongoDB supports schema validation, where you can say:
+
+name must exist and must be a string.
+
+For example, you can use MongoDB's $jsonSchema validation.
+
+Conceptually:
+
+{
+  $jsonSchema: {
+    required: ["name", "age"],
+    properties: {
+      name: {
+        bsonType: "string"
+      },
+      age: {
+        bsonType: "int"
+      }
+    }
+  }
+}
+
+Now MongoDB can reject documents that don't follow those rules.
+
+So:
+
+SQL
+    Schema is generally enforced by default
+
+MongoDB
+    Schema is flexible by default
+    ↓
+    You can add schema validation when needed
+4. What about DEFAULT?
+
+SQL:
+
+stock INT DEFAULT 0
+
+means if you don't provide stock, the database automatically puts 0.
+
+MongoDB is different.
+
+MongoDB itself doesn't generally behave like SQL's DEFAULT column constraint.
+
+Instead, defaults are commonly handled by your application/ODM, such as Mongoose.
+
+For example, with Mongoose:
+
+const productSchema = new mongoose.Schema({
+  name: String,
+  stock: {
+    type: Number,
+    default: 0
+  }
+});
+
+Now Mongoose can automatically give stock the value 0 when you don't provide it.
+
+So don't confuse:
+
+MongoDB database features
+
+with
+
+features provided by Mongoose/application code.
+
+5. What about UNIQUE?
+
+MongoDB absolutely supports this concept.
+
+You create an index with a unique constraint.
+
+For example, suppose every user should have a unique email:
+
+db.users.createIndex(
+  { email: 1 },
+  { unique: true }
+)
+
+Now:
+
+{ email: "john@gmail.com" }
+
+can exist.
+
+But trying to insert another:
+
+{ email: "john@gmail.com" }
+
+will cause a duplicate-key error.
+
+So SQL:
+
+email VARCHAR(255) UNIQUE
+
+has a MongoDB equivalent through a unique index.
+
+6. What about PRIMARY KEY?
+
+MongoDB automatically gives each document an _id field.
+
+For example:
+
+{
+  _id: ObjectId("..."),
+  name: "John",
+  age: 25
+}
+
+_id uniquely identifies the document within the collection.
+
+So you don't normally write:
+
+id INT PRIMARY KEY
+
+Instead MongoDB automatically creates:
+
+_id: ObjectId(...)
+
+You can also supply your own _id, provided it is unique.
+
+7. What about FOREIGN KEY?
+
+This is a major difference.
+
+MongoDB does not have SQL-style foreign key constraints.
+
+Suppose SQL has:
+
+users
+---------
+id
+name
+
+orders
+---------
+id
+user_id → users.id
+
+SQL can enforce:
+
+orders.user_id must refer to an existing user.
+
+MongoDB doesn't automatically enforce that relationship.
+
+You might store:
+
+{
+  _id: ObjectId("order123"),
+  userId: ObjectId("user123"),
+  total: 500
+}
+
+and MongoDB won't automatically check whether user123 actually exists in the users collection.
+
+Your application has to manage that relationship, or you design the data differently.
+
+And this connects directly to one of MongoDB's big concepts:
+
+Embedding
+
+Instead of:
+
+User
+  ↓
+Order
+  ↓
+Product
+
+sometimes MongoDB stores related data together:
+
+{
+  name: "John",
+  orders: [
+    {
+      product: "iPhone",
+      total: 500
+    },
+    {
+      product: "MacBook",
+      total: 1000
+    }
+  ]
+}
+
+This is one reason MongoDB often doesn't need JOINs in the same way relational databases do.
+
+8. What about CHECK constraints?
+
+SQL might have:
+
+age INT CHECK (age >= 18)
+
+MongoDB can also enforce similar rules using schema validation.
+
+For example, you can require:
+
+age must be an integer
+age must be >= 18
+
+So again:
+
+SQL → constraints are a core part of table definition
+
+MongoDB → flexible by default, validation can be added when required
+9. So where did all those SQL concepts go?
+
+This is probably the best comparison:
+
+SQL	MongoDB
+VARCHAR	BSON string
+INT	BSON int / long
+DECIMAL	BSON decimal128
+DATE	BSON date
+BOOLEAN	BSON bool
+JSON	Documents/arrays are native
+PRIMARY KEY	_id
+UNIQUE	Unique index
+NOT NULL	Schema validation / application logic
+CHECK	Schema validation
+DEFAULT	Usually application/ODM logic
+FOREIGN KEY	No native SQL-style FK constraint
+Fixed table schema	Flexible document schema
+The important thing to understand
+
+Don't think:
+
+"MongoDB doesn't have data types and constraints."
+
+Think:
+
+"MongoDB has data types, but it doesn't require me to define a rigid schema before inserting documents."
+
+For example, MongoDB lets you start with:
+
+{
+  name: "iPhone",
+  stock: 10
+}
+
+Then later your application can evolve to:
+
+{
+  name: "iPhone",
+  stock: 10,
+  barcode: "123456",
+  serialNumber: "SN123",
+  warranty: 2
+}
+
+And MongoDB doesn't require you to run something equivalent to:
+
+ALTER TABLE products ADD COLUMN barcode ...
+
+But as your application becomes serious, you may decide:
+
+"Actually, every product must have a name, stock must be an integer, barcode must be a string, and barcode must be unique."
+
+That's where schema validation + indexes + application-level rules come into play.
+
+So the progression you're learning is roughly:
+
+SQL:
+tables → columns → data types → constraints → relationships
+
+MongoDB:
+documents → BSON types → flexible schema → indexes → optional schema validation → application-level relationships
